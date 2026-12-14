@@ -43,6 +43,26 @@ textarea::placeholder{color:#64718c}.counter{display:flex;justify-content:space-
 @media(max-width:365px){.tools label,.tabs span{display:none}.limit{width:94%}.meta{align-items:flex-start;flex-wrap:wrap}.time{font-size:3rem}.stub .row{gap:8px}.stub strong{font-size:.9rem}.drop select{font-size:.875rem}#actions button{font-size:.88rem}.stubdrop{max-width:90px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.editor,.tools,.lede,#actions,footer{display:none}.spread{display:block}.pass,.paper{break-inside:avoid}.mainpass{print-color-adjust:exact;-webkit-print-color-adjust:exact}.right{margin-top:18px}}
+.jump-to-pass{display:none}
+.pass{scroll-margin-top:16px}
+.expo{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 8px;padding-top:11px;margin:17px 0 -7px;border-top:1px solid #e3e7f1;color:#495777;font-size:.89rem}
+.expo-question,.expo-buttons,.expo a,.jump-to-pass{align-items:center}
+.expo-question,.expo-buttons,.expo a{display:flex}
+.expo-question{gap:6px;font-weight:550}
+.expo-question svg{width:17px;height:17px;stroke:#ba4c36;fill:#ffddd0}
+.expo-buttons{gap:7px;flex-wrap:wrap}
+.expo a,.expo button{font-size:.88rem;min-height:40px;font-weight:680;line-height:1.35;border-radius:10px}
+.expo a{padding:6px 11px 6px 13px;background:#edf1ff;color:#1e40bf;gap:3px}
+.expo a:hover{background:#dce5ff}
+.expo a svg{width:17px;height:17px}
+.expo button{border:0;padding:5px 7px;color:#4a5873;background:transparent;font-weight:600}
+#booth-status:empty{display:none}
+#booth-status,#booth-address{width:100%;font-size:.86rem;margin:0 0 5px}
+#booth-address{padding:8px}
+@media(min-width:826px) and (max-width:983px),(max-width:482px){.expo{gap:6px;padding-top:14px}.expo-question,.expo-buttons{width:100%}.expo a,.expo button{flex:1;justify-content:center;padding:7px 3px;min-height:44px}.expo button{border:1px solid var(--line)}}
+@media(max-width:825px){.jump-to-pass{display:flex;justify-content:center;gap:7px;font-weight:650;font-size:.94rem;min-height:44px;padding:8px;background:#f1f4fe;color:#2146c4;border-radius:10px;margin-top:12px}.jump-to-pass svg{width:18px}}
+@media(max-width:370px){.expo a{flex:1.21}.expo a,.expo button{font-size:.83rem}.expo a svg{display:none}}
+@media print{.expo,.jump-to-pass{display:none!important}}
 </style>
 </head>
 <body>
@@ -73,9 +93,10 @@ textarea::placeholder{color:#64718c}.counter{display:flex;justify-content:space-
 <div class="row direct"><span id="auto"></span><button id="openEdit" class="textbtn" aria-expanded="false" aria-controls="edit"><svg><use href="#pen"/></svg>직접 입력</button></div>
 <div hidden id="edit"><div class="manual"><label>공고 날짜<input type="date" id="date" min="2000-01-01" max="2199-12-31"></label><label>공고 시각<input type="time" step="1" id="time"></label></div>
 <p>위 공고 기준 시간대의 날짜와 시각을 입력하세요. 원문에 시간이 없다면 주최 측에 먼저 확인하세요.</p></div>
+<a class="jump-to-pass" href="#result-pass">마감 시각과 조건 보기<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
 </section>
 <section class="right" aria-label="마감표와 공고 조건">
-<article class="pass">
+<article class="pass" id="result-pass" tabindex="-1">
 <div class="mainpass">
 <div class="row meta"><div><svg><use href="#clock"/></svg><span id="localname"></span> 기준</div><span class="now" id="now"></span></div>
 <div class="numbers" aria-live="polite"><div id="humanDate"></div><div class="time" id="humanTime"></div></div>
@@ -86,6 +107,16 @@ textarea::placeholder{color:#64718c}.counter{display:flex;justify-content:space-
 <div class="stub"><div class="row"><label for="buffer">제출 목표</label><div class="drop stubdrop"><select id="buffer"><option value="0">공식 마감과 동시에</option><option value="60" selected>1시간 전</option><option value="180">3시간 전</option><option value="720">12시간 전</option><option value="1440">하루 전</option></select><svg><use href="#updown"/></svg></div><strong id="goal"></strong></div>
 <div id="warning" role="status"></div><div id="actions">
 <button class="primary" id="ics"><svg><use href="#calendar"/></svg>일정 파일 받기</button><button id="copy"><svg><use href="#copy"/></svg>시간 복사</button></div><div id="feedback" role="status"></div>
+<aside class="expo" aria-label="마감표 소개와 추천">
+  <div class="expo-question"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20S3 14.5 3 8.8C3 4 8.6 2.1 12 6.2 15.4 2.1 21 4 21 8.8 21 14.5 12 20 12 20Z"/></svg><span id="expo-note">마감표가 유용했나요?</span></div>
+  <div class="expo-buttons">
+    <a href="https://seonbom.com/b/madameugi-p59qc" id="booth" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span id="booth-label">선봄 부스 보기</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    <button type="button" id="share-booth" title="공고 내용 없이 마감표 소개 페이지 주소만 복사해요">부스 링크 복사</button>
+  </div>
+  <div id="booth-status" role="status"></div>
+  <input id="booth-address" type="text" readonly hidden aria-label="복사할 마감표 부스 주소">
+</aside>
+
 </div></article>
 <article class="paper terms"><div class="row"><h2><svg><use href="#note"/></svg>원문에서 확인할 조건</h2><span id="clausecount"></span></div><div id="clauses"></div></article>
 </section>
@@ -385,6 +416,34 @@ for(let k of ['localzone','sourcezone','buffer','time','date'])by(k).addEventLis
 by('openEdit').onclick=edit;by('ics').onclick=download;by('copy').onclick=copy;demo(zoneLocal()==='Asia/Seoul'?1:0);setInterval(()=>{updateCount();if(converted?.target<=Date.now()&&!by('ics').disabled)draw()},15000);
 })();
 
+</script>
+<script>
+(()=>{
+ const booth=document.getElementById('booth'), note=document.getElementById('expo-note');
+ const label=document.getElementById('booth-label'), status=document.getElementById('booth-status');
+ const address=document.getElementById('booth-address');
+ const start=Date.parse('2026-12-15T00:00:00+09:00'),end=Date.parse('2026-12-22T00:00:00+09:00');
+ function refreshBooth(){
+  const now=Date.now(),open=now>=start&&now<end;
+  note.textContent=open?'마감표가 유용했나요?':'마감표 소개와 제작 과정';
+  label.textContent=open?'선봄에서 투표하기':'선봄 부스 보기';
+  booth.setAttribute('aria-label',label.textContent+' (새 창)');
+ }
+ refreshBooth();
+ document.addEventListener('visibilitychange',refreshBooth);
+ window.addEventListener('pageshow',refreshBooth);
+ document.getElementById('share-booth').addEventListener('click',async()=>{
+  const publicLink=booth.getAttribute('href');
+  address.hidden=true;
+  try{
+   await navigator.clipboard.writeText(publicLink);
+   status.textContent='마감표 부스 주소만 복사했어요.';
+  }catch{
+   status.textContent='아래 부스 주소를 복사해 주세요.';
+   address.value=publicLink;address.hidden=false;address.focus();address.select();
+  }
+ });
+})();
 </script>
 </body>
 </html>
